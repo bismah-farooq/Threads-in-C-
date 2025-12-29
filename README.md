@@ -1,34 +1,89 @@
-<<<<<<< HEAD
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RjWdPOO5)
-# CECS 326 Lab 1: Threads in C
+# Threads in C – POSIX Thread Creation and Cancellation
 
-## Assignment Description
+## Overview
 
-Read the documentation for `pthread_cancel` by typing `man pthread_cancel` on the Linux command line. Using this information and the model provided in [threads.c](threads.c), write a program where the initial (main) thread creates a second thread. The main thread should read input from the keyboard, waiting until the user presses the Enter key. At that point, it should kill off the second thread and print out a message reporting that it has done so. Meanwhile, the second thread should be in an infinite loop, each time around sleeping 3 seconds and then printing out a message. Once the enter key has been pressed, the main thread should wait for 5 seconds to demonstrate that the second thread has been successfully killed and then exit.
-  
-This program should be coded in C, using the [gcc C compiler](https://gcc.gnu.org/) on POSIX (i.e. Linux or MacOS) systems.
-  
-Answer the following questions in a long-form comment at the top of your code:
+This project demonstrates **concurrent programming in C** using **POSIX threads (pthreads)**.  
+It focuses on **thread creation, independent execution, cancellation, and synchronization with program termination** on a Unix/Linux system.
 
-1. Explain what `pthread` is doing in this program. Be specific.
-2. Explain why the sleeping thread can print its periodic messages while the main thread is waiting for keyboard input.
+The program consists of:
+- A **main thread** that waits for user input
+- A **worker thread** that runs continuously and prints periodic messages
+- Controlled termination of the worker thread using `pthread_cancel`
 
-### Tips
+This project highlights how operating systems schedule threads independently and how thread lifecycle management works at a low level.
 
-On some systems (mainly, Linux using `gcc`), the compiler option `-pthread` may have to be added in order to avoid an error from not being able to link the libraries. On MacOS (which links `gcc` to the `clang` compiler), this should not be an issue.
+---
 
-## Deliverables
+## Technologies Used
 
-I will require the following items for grading:
+- **C**
+- **POSIX Threads (pthreads)**
+- **Linux / Unix**
+- **GCC**
+- **Git & GitHub**
 
-* Your `*.c` source code file
-* The answer to the two questions as comments in your code
-* At least one screenshot of your executed code, in `*.png` or `*.jpg` format
+---
 
-Submit your files through your git repository. Your submission must follow the following rules, else *I will not grade it and you will receive a zero for the submission*:
+## Program Behavior
 
-* Do not use compression on your files
-* Make sure that all significant code is *commented* with your own explanations--even the code I have provided to you
-=======
-# Threads-in-C-
->>>>>>> 3764d56dd8b28a0d5a0473092ae5f89b3cc47196
+### Main Thread
+- Creates a secondary worker thread using `pthread_create`
+- Waits for the user to press the **Enter key**
+- Cancels the worker thread using `pthread_cancel`
+- Waits for several seconds to confirm the thread has terminated
+- Exits cleanly
+
+### Worker Thread
+- Runs in an **infinite loop**
+- Sleeps for 3 seconds using `sleep`
+- Prints a status message each iteration
+- Terminates immediately once cancelled by the main thread
+
+---
+
+## Why This Demonstrates Concurrency
+
+Even while the main thread is **blocked waiting for keyboard input**, the worker thread continues executing.  
+This happens because:
+
+- Threads share the same process space
+- The operating system scheduler switches between threads
+- Blocking I/O in one thread does **not** block others
+
+This clearly illustrates **true concurrent execution** within a single process.
+
+---
+
+## Key Concepts Demonstrated
+
+- POSIX thread creation and management
+- Thread cancellation using `pthread_cancel`
+- Independent execution of threads
+- Blocking vs non-blocking execution
+- OS-level thread scheduling
+- Safe program termination with active threads
+
+---
+
+## Build Instructions
+
+### Requirements
+- Linux or Unix-based system
+- GCC compiler
+- POSIX-compliant environment
+
+### Compile
+
+```bash
+gcc threads.c -o threads -pthread
+```
+
+Run
+```text
+./threads
+```
+
+## Summary
+This project demonstrates practical experience with low-level concurrency, thread lifecycle management, and operating system scheduling using POSIX threads in C.
+
+
