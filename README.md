@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RjWdPOO5)
 # CECS 326 Lab 1: Threads in C
 
@@ -28,3 +29,6 @@ Submit your files through your git repository. Your submission must follow the f
 
 * Do not use compression on your files
 * Make sure that all significant code is *commented* with your own explanations--even the code I have provided to you
+=======
+# Threads-in-C-
+>>>>>>> 3764d56dd8b28a0d5a0473092ae5f89b3cc47196
